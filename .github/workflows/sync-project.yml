@@ -1,0 +1,27 @@
+name: Sync project files
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-project.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy project files from source repo
+        run: |
+          git remote add source https://github.com/aishwaryaghatti01-blip/lost-and-found-web.git
+          git fetch --depth=1 source main
+          git checkout source/main -- .
+          git checkout HEAD -- hi.txt
+          git config user.name "Aditi"
+          git config user.email "Aditi194-005@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Add FoundIt lost and found web app"
+            git push
+          fi
